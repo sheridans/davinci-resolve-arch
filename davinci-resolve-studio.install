@@ -1,0 +1,60 @@
+post_install() {
+  echo "==> Registering DaVinci Resolve with desktop environment..."
+
+  # Fix .license directory ownership for current user
+  # This is needed for license activation to work
+  if [[ -n "$SUDO_USER" ]] && [[ "$SUDO_USER" != "root" ]]; then
+    chown -R "$SUDO_USER:$(id -gn $SUDO_USER)" /opt/resolve/.license 2>/dev/null || true
+  fi
+
+  if [[ -f /usr/bin/xdg-desktop-menu ]]; then
+    xdg-desktop-menu install --novendor \
+      /usr/share/desktop-directories/DaVinciResolve.directory \
+      /usr/share/applications/DaVinciResolve.desktop
+    xdg-desktop-menu install --novendor \
+      /usr/share/desktop-directories/DaVinciResolve.directory \
+      /usr/share/applications/blackmagicraw-player.desktop
+    xdg-desktop-menu install --novendor \
+      /usr/share/desktop-directories/DaVinciResolve.directory \
+      /usr/share/applications/blackmagicraw-speedtest.desktop
+    xdg-desktop-menu install --novendor \
+      /usr/share/desktop-directories/DaVinciResolve.directory \
+      /usr/share/applications/DaVinciControlPanelsSetup.desktop
+    xdg-desktop-menu forceupdate
+  fi
+
+  echo ""
+  echo "==> DaVinci Resolve Studio installation notes:"
+  echo "    - This package uses DaVinci's bundled libraries for stability"
+  echo "    - System glib is used (required for pango compatibility)"
+  echo "    - A license key or USB dongle is required to use Studio features"
+  echo "    - For NVIDIA GPUs: Ensure proprietary drivers are installed"
+  echo "    - For AMD GPUs: Install rocm-opencl-runtime for compute support"
+  echo "    - Launch with: davinci-resolve-studio"
+  echo ""
+  echo "    If license activation fails, run:"
+  echo "      sudo chown -R \$USER:\$(id -gn) /opt/resolve/.license"
+  echo ""
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  if [[ -f /usr/bin/xdg-desktop-menu ]]; then
+    xdg-desktop-menu uninstall \
+      /usr/share/desktop-directories/DaVinciResolve.directory \
+      /usr/share/applications/DaVinciResolve.desktop 2>/dev/null || true
+    xdg-desktop-menu uninstall \
+      /usr/share/desktop-directories/DaVinciResolve.directory \
+      /usr/share/applications/blackmagicraw-player.desktop 2>/dev/null || true
+    xdg-desktop-menu uninstall \
+      /usr/share/desktop-directories/DaVinciResolve.directory \
+      /usr/share/applications/blackmagicraw-speedtest.desktop 2>/dev/null || true
+    xdg-desktop-menu uninstall \
+      /usr/share/desktop-directories/DaVinciResolve.directory \
+      /usr/share/applications/DaVinciControlPanelsSetup.desktop 2>/dev/null || true
+    xdg-desktop-menu forceupdate
+  fi
+}

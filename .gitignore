@@ -1,0 +1,28 @@
+# Build artifacts
+*.pkg.tar.zst
+*.pkg.tar.zst.sig
+*.pkg.tar.xz
+*.pkg.tar.xz.sig
+*.src.tar.gz
+
+# Source files
+DaVinci_Resolve_*.zip
+DaVinci_Resolve_*.run
+squashfs-root/
+
+# Pacman database
+*.db
+*.db.tar.gz
+*.files
+*.files.tar.gz
+
+# Build directories
+pkg/
+src/
+
+# Local test installations
+test-install/
+
+# Logs
+*.log
+makepkg.log
