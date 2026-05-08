@@ -30,7 +30,7 @@ git clone https://github.com/sheridans/davinci-resolve-arch.git
 cd davinci-resolve-arch
 
 # Place downloaded zip here
-mv ~/Downloads/DaVinci_Resolve_Studio_20.3.1_Linux.zip .
+mv ~/Downloads/DaVinci_Resolve_Studio_20.3.2_Linux.zip .
 
 # Build and install
 makepkg -si
@@ -76,7 +76,7 @@ DaVinci is compiled with a specific version of libc++ (LLVM's C++ runtime). By k
 
 ## Current Version
 
-DaVinci Resolve Studio: **20.3.1**
+DaVinci Resolve Studio: **20.3.2**
 
 ## Common Issues This Package Fixes
 
